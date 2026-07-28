@@ -52,15 +52,6 @@ int main(int argc, char* argv[])
 
     const std::string username = argv[1];
     const std::string message = argv[2];
-
-    if (std::string(SERVER_URL) == "REPLACE_WITH_SERVER_URL" ||
-        std::string(SECRET_KEY) == "REPLACE_WITH_SECRET_KEY") {
-        std::cerr
-            << "Error: update SERVER_URL and SECRET_KEY using the "
-            << "Full Request URI captured in Wireshark.\n";
-        return EXIT_FAILURE;
-    }
-
     const CURLcode global_result = curl_global_init(CURL_GLOBAL_DEFAULT);
     if (global_result != CURLE_OK) {
         std::cerr
